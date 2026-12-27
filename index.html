@@ -8,18 +8,18 @@
   const { canvas, context } = stage;
 
   /*const TIMELINE_LENGTH = 30
-const timeline = []
-for (let i = 0; i < TIMELINE_LENGTH; i++) {
-	timeline.push({number: i+1})
-}
-for (const time of timeline) {
-	const img = document.createElement("img")
-	img.src = `images/${time.number}.jpg`
-	time.img = img
-}
+  const timeline = []
+  for (let i = 0; i < TIMELINE_LENGTH; i++) {
+  	timeline.push({number: i+1})
+  }
+  for (const time of timeline) {
+  	const img = document.createElement("img")
+  	img.src = `images/${time.number}.jpg`
+  	time.img = img
+  }
 
-const plane = document.createElement("img")
-plane.src = `images/todetode/bot.png`*/
+  const plane = document.createElement("img")
+  plane.src = `images/todetode/bot.png`*/
 
   const srcs = [
     //`images/spells/beauty.png`,
@@ -36,18 +36,18 @@ plane.src = `images/todetode/bot.png`*/
     //`images/todetode/woodwood.png`,
     //`images/todetode/airsentence.png`,
     /*`images/todetode/wood.png`,
-	`images/todetode/air.png`,
-	`images/todetode/rock.png`,
-	`images/todetode/sand.png`,
-	`images/todetode/water.png`,
-	`images/todetode/seed.png`,
-	`images/todetode/reed.png`,
-	`images/todetode/taddy.png`,*/
+  	`images/todetode/air.png`,
+  	`images/todetode/rock.png`,
+  	`images/todetode/sand.png`,
+  	`images/todetode/water.png`,
+  	`images/todetode/seed.png`,
+  	`images/todetode/reed.png`,
+  	`images/todetode/taddy.png`,*/
   ];
 
   const phrases = [
     "THIS PHRASE WARMS UP THE CANVAS DONT DELETE IT",
-    "the music is too loud",
+    "the music is too loud\nyep",
     //"rainbow",
     //"you can't just write",
     //"super in front of it",
@@ -68,30 +68,30 @@ plane.src = `images/todetode/bot.png`*/
     //"actually",
     //"this isn't cellular automata",
     /*"not even as good",
-	"not even interesting",
-	"not even new",*/
+  	"not even interesting",
+  	"not even new",*/
     /*"you're not even using the terminology right",
-	"i've already seen this",
-	//"is this MNCA?",
-	//"this isn't turing complete",
-	"you posted in the wrong section",
-	//"you should make NFTs",
-	"you just don't understand",
-	//"this would be better if it was deterministic",
-	//"this would be better if it was non-deterministic",
-	//"more poetry, less demo",
-	//"more demo, less poetry",
-	"your code is messy",
-	"what's the point?",
-	"you're not a real tode",
-	"you look and sound like a berd to me",
-	"what will people think?",
-	"you need to think about others",
-	"you're being selfish",
-	//"i don't believe you",
-	//"you're sick",
-	"we want tode back",
-	"hahahahaha",*/
+  	"i've already seen this",
+  	//"is this MNCA?",
+  	//"this isn't turing complete",
+  	"you posted in the wrong section",
+  	//"you should make NFTs",
+  	"you just don't understand",
+  	//"this would be better if it was deterministic",
+  	//"this would be better if it was non-deterministic",
+  	//"more poetry, less demo",
+  	//"more demo, less poetry",
+  	"your code is messy",
+  	"what's the point?",
+  	"you're not a real tode",
+  	"you look and sound like a berd to me",
+  	"what will people think?",
+  	"you need to think about others",
+  	"you're being selfish",
+  	//"i don't believe you",
+  	//"you're sick",
+  	"we want tode back",
+  	"hahahahaha",*/
   ];
 
   const imgs = [];
@@ -157,18 +157,25 @@ plane.src = `images/todetode/bot.png`*/
     // Colour.White,
     // Colour.Grey,
     // Colour.Silver,
-    /*
-	Colour.Red,
-	Colour.Green,
-	Colour.Blue,
-	Colour.Rose,
-	Colour.Pink,
-	Colour.Yellow,
-	Colour.Cyan,
-	Colour.Orange,
-	Colour.Purple,
-	*/
+
+    Colour.Red,
+    /*Colour.Green,
+  	Colour.Blue,
+  	Colour.Rose,
+  	Colour.Pink,
+  	Colour.Yellow,
+  	Colour.Cyan,
+  	Colour.Orange,
+  	Colour.Purple,
+  	*/
   ];
+
+  const GRADIENT = [
+    Colour.Cyan,
+    Colour.Green,
+    Colour.Red,
+    Colour.Black,
+  ].reverse();
 
   let starId = 0;
   let dt = 0;
@@ -234,10 +241,10 @@ plane.src = `images/todetode/bot.png`*/
     si += r * Math.random();
 
     /*if (Math.random() < r && stars.size < MAX_STARS) {
-		const star = makeStar()
-		stars.add(star) 
-		spawnStars()
-	}*/
+  		const star = makeStar()
+  		stars.add(star)
+  		spawnStars()
+  	}*/
   };
 
   const MARGIN_TEST = 10;
@@ -288,8 +295,8 @@ plane.src = `images/todetode/bot.png`*/
         //star.direction += 0.005
       }
       star.direction += 0.0000175 * star.age;
-      star.rotation += 0.000003 * star.age;
-      //star.direction += 0.001
+      star.rotation += 0.00003 * star.age;
+      // star.direction -= 0.001;
 
       const tx = star.x + star.speed * TRAIL_LENGTH * Math.cos(star.direction);
       const ty = star.y + star.speed * TRAIL_LENGTH * Math.sin(star.direction);
@@ -316,16 +323,28 @@ plane.src = `images/todetode/bot.png`*/
 
       const rotation = star.direction + star.rotation;
 
-      /*const distanceVector = [x + canvas.width/2, y + canvas.height/2]
-		const distanceMagnitude = Math.hypot(...distanceVector)
-		const blur = distanceMagnitude * 0.00002 * width
-		context.filter = `blur(${blur}px)`*/
+      // const distanceVector = [x + canvas.width / 2, y + canvas.height / 2];
+      // const distanceMagnitude = Math.hypot(...distanceVector);
+      // const blur = distanceMagnitude * 0.00002 * width;
+      // context.filter = `blur(${blur}px)`;
 
       context.translate(nx, ny);
       context.rotate(rotation + ROTATION_OFFSET);
       context.translate(-nx, -ny);
 
-      context.drawImage(img, x, y, width, height);
+      const gradientLength = GRADIENT.length;
+      const gradientPosition = (star.age + star.id) % gradientLength;
+      const prevGradientIndex = Math.floor(gradientPosition);
+      const nextGradientIndex = (prevGradientIndex + 1) % gradientLength;
+      console.log(prevGradientIndex, nextGradientIndex);
+      const gradientColour = lerp3d(
+        [GRADIENT[prevGradientIndex], GRADIENT[nextGradientIndex]],
+        gradientPosition % 1
+      );
+      context.fillStyle = `rgb(${gradientColour[0]}, ${gradientColour[1]}, ${gradientColour[2]})`;
+      context.fillRect(x, y, width, height);
+
+      // context.drawImage(img, x, y, width, height);
 
       context.translate(nx, ny);
       context.rotate(-rotation - ROTATION_OFFSET);
@@ -366,4 +385,12 @@ plane.src = `images/todetode/bot.png`*/
 
     requestAnimationFrame(stage.tick);
   };
+
+  function lerp3d([a, b], t) {
+    return [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t,
+    ];
+  }
 </script>
