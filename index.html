@@ -47,7 +47,7 @@
 
   const phrases = [
     "THIS PHRASE WARMS UP THE CANVAS DONT DELETE IT",
-    "the music is too loud",
+    "no music    ",
     //"rainbow",
     //"you can't just write",
     //"super in front of it",
@@ -193,25 +193,26 @@
   // let r = 0.005;
   let r = 0.5;
   let dr = 0.1;
-  let rcost = 0.1;
+  let rcost = 3;
 
   const makeStar = () => {
     const colour = COLOURS[Math.floor(Math.random() * COLOURS.length)];
-    const direction = Math.random() * 2 * Math.PI;
+    // const direction = Math.random() * 2 * Math.PI;
 
     dt += 3;
     // if (Math.random() < 0.1) {
     //   return;
     // }
 
-    //const direction = dt
+    const direction = dt;
     // const direction = dt;
 
-    const rotation = direction;
+    const rotation = dt - 2.5;
+    // const rotation = dt + 1;
     //const rotation = -dt * 0.075
     //const rotation = direction
     //const rotation = direction + 0.5
-    const speedMod = 1.02;
+    const speedMod = 0.98;
 
     // dt += (Math.PI * 1) / 3 + 0.01;
     // dt += ((Math.PI * 2) / 1.2) * 1.0 + 0.01 + 0.004 / r;
@@ -286,7 +287,9 @@
       return;
     }
 
-    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = Colour.Black;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    // context.clearRect(0, 0, canvas.width, canvas.height);
     r += (1 - r) * 0.005 * dr;
     //if (r > 0.4) dr = -0.1
     //if (r < 0.02) dr = 0.1
@@ -334,11 +337,14 @@
       const distanceMagnitude = Math.hypot(...distanceVector);
 
       const img = star.img;
-      const width = 2;
-      // const width = img && img.width * star.ageSize * THUMB_SIZE;
-      // const height = img && img.height * star.ageSize * THUMB_SIZE;
+      const IMG_SCALE = 0.1;
+      // const width = 2;
+      const width =
+        img && img.width * star.ageSize * star.age * THUMB_SIZE * IMG_SCALE;
+      const height =
+        img && img.height * star.ageSize * star.age * THUMB_SIZE * IMG_SCALE;
       // const height = star.;
-      const height = star.age * 3;
+      // const height = star.age * 3;
 
       const x = nx - width / 2;
       const y = ny - height / 2;
@@ -368,9 +374,9 @@
       );
       context.fillStyle = `white`;
       // context.fillStyle = `rgb(${gradientColour[0]}, ${gradientColour[1]}, ${gradientColour[2]})`;
-      context.fillRect(x, y, width, height);
+      // context.fillRect(x, y, width, height);
 
-      // context.drawImage(img, x, y, width, height);
+      context.drawImage(img, x, y, width, height);
 
       context.translate(nx, ny);
       context.rotate(-rotation - ROTATION_OFFSET);
@@ -397,13 +403,13 @@
         stars.delete(star);
       }
 
-      if (star.age > 20 && star.age < 100) {
-        star.speed = 0.04;
-      }
-
-      // if (star.speed < 0.9 && star.speedMod < 1) {
-      //   // star.speedMod = 1.2;
+      // if (star.age > 20 && star.age < 100) {
+      //   star.speed = 0.04;
       // }
+
+      if (star.speed < 0.2 && star.speedMod < 1) {
+        star.speedMod = 1.01;
+      }
 
       // console.log(star.speed, star.speedMod);
       // if (star.speed > 3.0 && star.speedMod < 1.1) {
